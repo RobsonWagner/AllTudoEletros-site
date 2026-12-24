@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllTudo – Ofertas do Mercado Livre</title>
+<meta name="description" content="AllTudo: as ofertas mais vendidas do Mercado Livre em celulares, eletrodomésticos, games, casa, moda e muito mais.">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#ffe600">
+<meta property="og:title" content="AllTudo – Ofertas do Mercado Livre">
+<meta property="og:description" content="Tudo o que você procura, com as melhores ofertas do Mercado Livre.">
+<meta property="og:image" content="https://www.alltudoeletros.com.br/img/icone-512.png">
+<link rel="canonical" href="https://www.alltudoeletros.com.br/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://http2.mlstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --amarelo:#ffe600; --azul:#3483fa; --azul-esc:#2968c8; --roxo:#7b2ff2; --roxo-esc:#24124f;
+  --verde:#00a650; --texto:#1f1f2e; --cinza:#6b6b7b; --linha:#e8e8ef; --fundo:#f2f2f6; --branco:#fff;
+  --grad:linear-gradient(120deg,#8a2be2 0%,#5b3ff2 55%,#2f7bf6 100%);
+  --sombra:0 1px 2px rgba(20,10,60,.06),0 4px 14px rgba(20,10,60,.06);
+  --sombra-hover:0 10px 30px rgba(40,20,120,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--fundo);color:var(--texto);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* ---------- topo ---------- */
+.topo{background:var(--amarelo);position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.topo .wrap{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.55rem;letter-spacing:-.6px;color:var(--roxo-esc);flex-shrink:0}
+.logo img{width:42px;height:42px;border-radius:11px;box-shadow:0 3px 10px rgba(91,63,242,.35)}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.busca{flex:1;max-width:620px;display:flex;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.18);overflow:hidden}
+.busca input{flex:1;border:none;outline:none;padding:12px 16px;font:inherit;font-size:.95rem;min-width:0}
+.busca button{padding:0 16px;color:var(--cinza);border-left:1px solid var(--linha)}
+.busca button:hover{color:var(--azul)}
+.selo-topo{margin-left:auto;font-size:.8rem;color:#4a4020;display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* ---------- faixa de categorias ---------- */
+.faixa{background:#fff;border-bottom:1px solid var(--linha)}
+.faixa .wrap{position:relative}
+.cats{display:flex;gap:6px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:14px 0}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;width:96px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 4px;border-radius:12px;text-align:center;font-size:.72rem;line-height:1.25;color:#3b3b4a;transition:.15s}
+.cat i{font-style:normal;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.55rem;background:#f4f1ff;border:1px solid #ebe5ff;transition:.15s}
+.cat:hover i,.cat.ativo i{background:var(--grad);border-color:transparent;transform:translateY(-2px);box-shadow:0 6px 16px rgba(91,63,242,.3)}
+.cat.ativo{font-weight:600;color:var(--roxo)}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);display:grid;place-items:center;font-size:1.2rem;z-index:2;color:var(--roxo-esc)}
+.seta.esq{left:4px}.seta.dir{right:4px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--grad);color:#fff;border-radius:20px;margin:24px 0 8px;padding:42px 44px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero:before{width:420px;height:420px;right:-120px;top:-160px}
+.hero:after{width:260px;height:260px;right:180px;bottom:-170px}
+.hero small{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:500;margin-bottom:14px}
+.hero h1{font-size:2.35rem;line-height:1.15;font-weight:800;letter-spacing:-.8px;margin-bottom:12px}
+.hero h1 span{color:var(--amarelo)}
+.hero p{opacity:.9;font-size:1rem;max-width:480px;margin-bottom:24px}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;background:var(--amarelo);color:var(--roxo-esc);font-weight:700;padding:13px 24px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:.15s}
+.hero .cta:hover{transform:translateY(-2px)}
+.hero .vitrine{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px;margin-left:auto}
+.hero .mini{background:#fff;border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);color:var(--texto);transition:.2s}
+.hero .mini:nth-child(2){transform:translateY(18px)}.hero .mini:nth-child(3){transform:translateY(-6px)}.hero .mini:nth-child(4){transform:translateY(12px)}
+.hero .mini:hover{transform:scale(1.03)}
+.hero .mini img{width:100%;height:130px;object-fit:contain}
+.hero .mini b{display:block;font-size:.95rem;margin-top:4px}
+.hero .mini s{font-size:.7rem;color:var(--cinza)}
+
+/* ---------- vantagens ---------- */
+.vant{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.vant>div{background:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--sombra);font-size:.82rem;color:var(--cinza)}
+.vant b{display:block;color:var(--texto);font-size:.88rem}
+.vant span{font-size:1.4rem}
+
+/* ---------- seções ---------- */
+.secao{background:#fff;border-radius:18px;padding:22px 22px 24px;margin:22px 0;box-shadow:var(--sombra)}
+.secao-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+.secao h2{font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.secao h2 .ic{width:36px;height:36px;border-radius:10px;background:#f4f1ff;display:grid;place-items:center;font-size:1.15rem}
+.ver{color:var(--azul);font-weight:600;font-size:.88rem;white-space:nowrap}
+.ver:hover{text-decoration:underline}
+.trilho{position:relative}
+.linha{display:grid;grid-auto-flow:column;grid-auto-columns:214px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;scroll-behavior:smooth}
+.linha::-webkit-scrollbar{display:none}
+.linha>*{scroll-snap-align:start}
+.trilho .seta{top:42%}
+.trilho .seta.esq{left:-14px}.trilho .seta.dir{right:-14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+
+/* ---------- card ---------- */
+.card{background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);border-color:transparent}
+.card .foto{aspect-ratio:1;display:grid;place-items:center;padding:16px;background:#fff;position:relative;border-bottom:1px solid #f2f2f6}
+.card .foto img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .3s}
+.card:hover .foto img{transform:scale(1.06)}
+.tag{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:6px;letter-spacing:.2px}
+.tag.mv{background:#ff7733;color:#fff}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.nome{font-size:.84rem;line-height:1.35;color:#33334a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;margin-bottom:6px}
+.de{color:var(--cinza);font-size:.76rem;text-decoration:line-through;min-height:1.1em}
+.preco{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.preco b{font-size:1.45rem;font-weight:600;letter-spacing:-.5px}
+.preco b sup{font-size:.6em;margin-left:1px;top:-.6em}
+.off{color:var(--verde);font-size:.82rem;font-weight:600}
+.visto{font-size:.66rem;color:#9a9aa8;margin-top:2px}
+.btn{margin-top:12px;background:var(--azul);color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:600;font-size:.88rem;transition:background .15s}
+.card:hover .btn{background:var(--azul-esc)}
+
+/* ---------- página de categoria / busca ---------- */
+.migalha{font-size:.82rem;color:var(--cinza);margin:22px 0 6px}
+.migalha a{color:var(--azul)}
+.ferr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ferr select{font:inherit;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--linha);background:#fff}
+.vazio{text-align:center;padding:50px 10px;color:var(--cinza)}
+.vazio span{font-size:2.4rem;display:block;margin-bottom:8px}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--roxo-esc);color:#cfc8ea;margin-top:40px;font-size:.84rem}
+footer .wrap{padding-top:40px;padding-bottom:26px}
+.rod{display:grid;grid-template-columns:1.4fr 2fr;gap:40px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer .logo b{background:linear-gradient(90deg,#c9a2ff,#7fb2ff);-webkit-background-clip:text;background-clip:text}
+.rod ul{list-style:none;columns:3;gap:20px}
+.rod li{margin-bottom:7px}
+.rod li a:hover{color:#fff}
+.rod h4{color:#fff;font-size:.9rem;margin-bottom:12px}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:18px;font-size:.74rem;line-height:1.6;color:#a99fd0}
+
+
+/* ---------- indicadores de rolagem ---------- */
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px;min-height:7px}
+.dots button{width:7px;height:7px;border-radius:99px;background:#d9d5ea;transition:all .25s;padding:0}
+.dots button.on{width:22px;background:var(--grad)}
+.cats+.seta+.dots,.faixa .dots{margin:0 0 10px}
+.trilho:before,.trilho:after,.faixa .wrap:before,.faixa .wrap:after{content:"";position:absolute;top:0;width:46px;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}
+.trilho:before,.trilho:after{bottom:22px}
+.faixa .wrap:before,.faixa .wrap:after{bottom:18px}
+.trilho:before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.trilho:after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.faixa .wrap:before{left:20px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.faixa .wrap:after{right:20px;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.tem-esq:before,.tem-dir:after{opacity:1}
+.trilho:not(.tem-esq)>.seta.esq,.trilho:not(.tem-dir)>.seta.dir,
+.faixa .wrap:not(.tem-esq)>.seta.esq,.faixa .wrap:not(.tem-dir)>.seta.dir{opacity:0;pointer-events:none}
+.seta{transition:opacity .2s}
+
+/* ---------- celular ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:30px 24px}
+  .hero .vitrine{display:none}
+  .hero h1{font-size:1.75rem}
+  .vant{grid-template-columns:1fr 1fr}
+  .selo-topo{display:none}
+  .rod{grid-template-columns:1fr}.rod ul{columns:2}
+}
+@media (max-width:640px){
+  .topo .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
+  .busca{order:3;flex-basis:100%;max-width:none}
+  .seta{display:none}
+  .secao{padding:16px 14px;border-radius:14px}
+  .linha{grid-auto-columns:calc(46% - 5px);gap:10px}
+  .cat{width:90px;font-size:.66rem;padding:6px 2px}
+  .cat i{width:50px;height:50px;font-size:1.4rem}
+  .grade{grid-template-columns:1fr 1fr;gap:10px}
+  .preco b{font-size:1.2rem}
+  .vant{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#/"><img src="img/icone.svg" alt="AllTudo"><span>All<b>Tudo</b></span></a>
+    <form class="busca" id="formBusca" role="search">
+      <input id="busca" type="search" placeholder="Buscar produtos, marcas e muito mais…" aria-label="Buscar">
+      <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <div class="selo-topo">🛡️ Compra segura pelo Mercado Livre</div>
+  </div>
+</header>
+
+<nav class="faixa" aria-label="Categorias">
+  <div class="wrap">
+    <button class="seta esq" data-alvo="cats" data-dir="-1" aria-label="Anterior">‹</button>
+    <div class="cats" id="cats"></div>
+    <button class="seta dir" data-alvo="cats" data-dir="1" aria-label="Próximo">›</button>
+  </div>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div>
+        <div class="logo"><img src="img/icone.svg" alt=""><span>All<b>Tudo</b></span></div>
+        <p id="sobre"></p>
+      </div>
+      <div><h4>Categorias</h4><ul id="rodCats"></ul></div>
+    </div>
+    <div class="legal">
+      <span id="atualizado"></span> Preços e disponibilidade podem mudar a qualquer momento; o valor final é o exibido no Mercado Livre.
+      O AllTudo participa do Programa de Afiliados do Mercado Livre e pode receber comissão pelas compras feitas a partir dos links deste site, sem nenhum custo extra para você.
+      AllTudo não é uma loja e não é afiliado oficialmente à marca Mercado Livre. © <span id="ano"></span> AllTudo · www.alltudoeletros.com.br
+    </div>
+  </div>
+</footer>
+
+<script src="produtos.js"></script>
+<script>
+const C = window.CONFIG, ICON = window.CATEGORIAS, P = window.PRODUTOS;
+const CATS = Object.keys(ICON).filter(c => P.some(p => p.categoria === c)); // só categorias com produto
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'e').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const desc = p => p.precoDe && p.precoDe > p.preco ? Math.round((1 - p.preco / p.precoDe) * 100) : 0;
+const url = p => p.afiliado || p.link;
+// se a foto falhar, tenta outro formato do Mercado Livre e, por último, mostra o ícone do site
+function fotoErro(img){
+  const s = img.getAttribute('src');
+  if (!img.dataset.t && /-O\.jpg$/.test(s)) { img.dataset.t = 1; img.src = s.replace('D_NQ_NP_','D_Q_NP_2X_').replace('-O.jpg','-AB.webp'); return; }
+  img.onerror = null; img.src = 'img/icone.svg'; img.style.opacity = .25; img.style.padding = '18%';
+}
+function preco(v){ const [r, c] = v.toFixed(2).split('.'); return `R$ ${Number(r).toLocaleString('pt-BR')}<sup>${c}</sup>`; }
+
+function card(p){
+  const d = desc(p);
+  return `<a class="card" href="${esc(url(p))}" target="_blank" rel="nofollow sponsored noopener">
+    <div class="foto">${p.destaque ? '<span class="tag mv">MAIS VENDIDO</span>' : ''}
+      <img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy" referrerpolicy="no-referrer" onerror="fotoErro(this)"></div>
+    <div class="info">
+      <div class="nome">${esc(p.nome)}</div>
+      <div class="de">${d ? 'R$ ' + p.precoDe.toLocaleString('pt-BR',{minimumFractionDigits:2}) : ''}</div>
+      <div class="preco"><b>${preco(p.preco)}</b>${d ? `<span class="off">${d}% OFF</span>` : ''}</div>
+      <div class="visto">Preço visto em ${esc(C.atualizadoEm.slice(0,5))}</div>
+      <span class="btn">Ver oferta</span>
+    </div></a>`;
+}
+function trilho(lista){
+  const id = 'l' + Math.random().toString(36).slice(2,8);
+  return `<div class="trilho"><button class="seta esq" data-alvo="${id}" data-dir="-1" aria-label="Anterior">‹</button>
+    <div class="linha" id="${id}">${lista.map(card).join('')}</div>
+    <button class="seta dir" data-alvo="${id}" data-dir="1" aria-label="Próximo">›</button></div>`;
+}
+function secao(titulo, icone, lista, link){
+  return `<section class="secao"><div class="secao-topo"><h2>${icone ? `<span class="ic">${icone}</span>` : ''}${esc(titulo)}</h2>
+    ${link ? `<a class="ver" href="${link}">Ver todos ›</a>` : ''}</div>${trilho(lista)}</section>`;
+}
+
+function home(){
+  const ofertas = [...P].sort((a,b) => desc(b) - desc(a)).slice(0, 12);
+  const vitrine = [...P].filter(p => desc(p) >= 30).slice(0, 4);
+  let h = `<section class="hero">
+    <div><small>🔥 Atualizado em ${esc(C.atualizadoEm)}</small>
+      <h1>Os mais vendidos do Mercado Livre, <span>num só lugar.</span></h1>
+      <p>Garimpamos as ofertas que todo mundo está comprando. Você escolhe, clica e compra com a segurança do Mercado Livre.</p>
+      <a class="cta" href="#/" onclick="event.preventDefault();document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})">Ver ofertas do dia →</a></div>
+    <div class="vitrine">${vitrine.map(p => `<a class="mini" href="${esc(url(p))}" target="_blank" rel="nofollow sponsored noopener">
+      <img src="${esc(p.imagem)}" alt="" referrerpolicy="no-referrer" onerror="fotoErro(this)"><s>R$ ${p.precoDe.toLocaleString('pt-BR',{minimumFractionDigits:2})}</s><b>R$ ${p.preco.toLocaleString('pt-BR',{minimumFractionDigits:2})}</b></a>`).join('')}</div>
+  </section>
+  <div class="vant">
+    <div><span>🛡️</span><div><b>Compra protegida</b>Pagamento direto no Mercado Livre</div></div>
+    <div><span>🚚</span><div><b>Entrega rápida</b>Muitos itens com frete grátis</div></div>
+    <div><span>🏷️</span><div><b>Preços conferidos</b>Ofertas revisadas toda semana</div></div>
+    <div><span>⭐</span><div><b>Só os mais vendidos</b>Produtos bem avaliados</div></div>
+  </div>
+  <div id="ofertas"></div>`;
+  h += secao('Ofertas do dia', '⚡', ofertas);
+  h += secao('Mais vendidos', '🏆', P.filter(p => p.destaque));
+  CATS.forEach(c => { const l = P.filter(p => p.categoria === c); if (l.length >= 2) h += secao(c, ICON[c], l, '#/c/' + slug(c)); });
+  return h;
+}
+
+function lista(titulo, itens, icone){
+  return `<div class="migalha"><a href="#/">Início</a> › ${esc(titulo)}</div>
+  <section class="secao"><div class="secao-topo ferr"><h2>${icone ? `<span class="ic">${icone}</span>` : ''}${esc(titulo)}
+    <small style="font-weight:400;color:var(--cinza);font-size:.8rem">${itens.length} produto${itens.length===1?'':'s'}</small></h2>
+    <select id="ordem"><option value="rel">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="desc">Maior desconto</option></select></div>
+    <div class="grade" id="grade">${itens.length ? itens.map(card).join('') : '<div class="vazio"><span>🔎</span>Nenhuma oferta encontrada. Tente outra palavra.</div>'}</div></section>`;
+}
+function ativarOrdem(itens){
+  const s = $('#ordem'); if (!s) return;
+  s.onchange = () => {
+    const l = [...itens];
+    if (s.value === 'menor') l.sort((a,b) => a.preco - b.preco);
+    if (s.value === 'maior') l.sort((a,b) => b.preco - a.preco);
+    if (s.value === 'desc') l.sort((a,b) => desc(b) - desc(a));
+    $('#grade').innerHTML = l.map(card).join('');
+  };
+}
+
+
+// bolinhas + degradê nas bordas para mostrar que dá para arrastar para o lado
+function indicadores(){
+  document.querySelectorAll('.linha, .cats').forEach(el => {
+    if (el._ind) return; el._ind = 1;
+    const box = el.parentElement, dots = document.createElement('div');
+    dots.className = 'dots'; box.appendChild(dots);
+    const upd = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const pags = max > 8 ? Math.ceil(el.scrollWidth / el.clientWidth) : 1;
+      if (dots.children.length !== (pags > 1 ? pags : 0))
+        dots.innerHTML = pags > 1 ? Array.from({length:pags}, (_, i) => `<button aria-label="Ir para a parte ${i+1}" data-i="${i}"></button>`).join('') : '';
+      const atual = max > 0 ? Math.round(el.scrollLeft / max * (pags - 1)) : 0;
+      [...dots.children].forEach((d, i) => d.classList.toggle('on', i === atual));
+      box.classList.toggle('tem-esq', el.scrollLeft > 8);
+      box.classList.toggle('tem-dir', el.scrollLeft < max - 8);
+    };
+    dots.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+      el.scrollTo({left: b.dataset.i / (dots.children.length - 1) * (el.scrollWidth - el.clientWidth)}); };
+    el.addEventListener('scroll', () => requestAnimationFrame(upd), {passive:true});
+    window.addEventListener('resize', upd);
+    upd(); setTimeout(upd, 600);
+  });
+}
+
+function rota(){
+  const h = decodeURIComponent(location.hash.slice(1) || '/');
+  let ativa = null;
+  if (h.startsWith('/c/')){
+    const c = CATS.find(x => slug(x) === h.slice(3)) || CATS[0];
+    ativa = c; const itens = P.filter(p => p.categoria === c);
+    $('#app').innerHTML = lista(c, itens, ICON[c]); ativarOrdem(itens);
+    document.title = c + ' – AllTudo';
+  } else if (h.startsWith('/busca/')){
+    const t = h.slice(7), n = slug(t);
+    const itens = P.filter(p => slug(p.nome + ' ' + p.categoria).includes(n));
+    $('#app').innerHTML = lista(`Resultados para “${t}”`, itens); ativarOrdem(itens);
+    $('#busca').value = t;
+  } else {
+    $('#app').innerHTML = home(); document.title = 'AllTudo – Ofertas do Mercado Livre';
+  }
+  document.querySelectorAll('.cat').forEach(e => e.classList.toggle('ativo', e.dataset.c === ativa));
+  if (!h.startsWith('/busca/')) window.scrollTo({top:0});
+  indicadores();
+}
+
+$('#cats').innerHTML = CATS.map(c => `<a class="cat" data-c="${esc(c)}" href="#/c/${slug(c)}"><i>${ICON[c]}</i>${esc(c)}</a>`).join('');
+$('#rodCats').innerHTML = CATS.map(c => `<li><a href="#/c/${slug(c)}">${esc(c)}</a></li>`).join('');
+$('#sobre').textContent = C.slogan + '. Selecionamos os produtos mais vendidos e as melhores promoções para você economizar tempo e dinheiro.';
+$('#atualizado').textContent = 'Ofertas atualizadas em ' + C.atualizadoEm + '.';
+$('#ano').textContent = new Date().getFullYear();
+$('#formBusca').onsubmit = e => { e.preventDefault(); const t = $('#busca').value.trim(); location.hash = t ? '#/busca/' + encodeURIComponent(t) : '#/'; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('.seta'); if (!b) return;
+  const el = document.getElementById(b.dataset.alvo); el.scrollBy({left: b.dataset.dir * el.clientWidth * .8});
+});
+window.addEventListener('hashchange', rota);
+rota();
+</script>
+</body>
+</html>
